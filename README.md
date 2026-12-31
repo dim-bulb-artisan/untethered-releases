@@ -1,71 +1,65 @@
-# Untethered (test version)
+# Chatapp (test build, working name)
 
-A chat app for Windows 10 and 11. It connects **PC to PC**. We run no server that keeps your chats.
-Everything is **end-to-end encrypted**: your internet provider and the helper servers cannot read it.
+A chat app for Windows that runs **PC to PC**. There is no server. Messages, files and voice calls go
+straight between the two PCs and are **end-to-end encrypted**.
 
-It has private chats, big files, voice and video calls, screen sharing, and groups with channels and voice rooms.
-(It was called **Chatapp** before. It is the same app, and your old chats move along.)
+This is an early **test build** (`voice-test-1`). It is made by one person and is not finished.
+It has text chat, big file sending, and **1-to-1 voice calls**. Video, screen sharing and groups are not built yet.
 
-This is a **test version** made by one person. Some things will go wrong. Please tell me when they do.
+## Get it
 
-## 1. Get it
-
-1. Download **`Untethered.exe`** from the **Releases** page.
-2. Check that it is the right file. Open PowerShell in the download folder and run:
+1. Download **`Chatapp.exe`** and **`SHA256.txt`** from the **Releases** page.
+2. Check the file is not damaged or changed. Open PowerShell in the download folder and run:
 
    ```powershell
-   Get-FileHash .\Untethered.exe -Algorithm SHA256
+   Get-FileHash .\Chatapp.exe -Algorithm SHA256
    ```
 
-   The long code must be the same as the one I sent you. If it is different, do not start it.
+   The long code must be the same as in `SHA256.txt` **and** the same as the one the sender
+   messaged you. If it is different, do not run it.
+3. Put `Chatapp.exe` in **its own folder**, for example `Documents\Chatapp`.
+   The app saves your chats and your key in a `data` folder **next to the exe**.
+   Do not put it on the Desktop or in Downloads with other files.
 
-Windows may say **"Windows protected your PC"**, because the app has no paid signature. Click **More info**, then **Run anyway**.
-**Windows 11 only:** if "Smart App Control" is on, Windows may block the app and show no such button. Tell me first, and do not turn anything off.
+## First start
 
-## 2. You have the old Chatapp already
+- Windows may show **"Windows protected your PC"** (SmartScreen). The file is not signed yet.
+  Click **More info**, then **Run anyway**.
+- Windows may ask about the **Firewall**. Choose **Private networks** (and Public if you play on a public network).
+  Without this the app cannot connect to your friend.
+- The app makes **your own friend ID** the first time. Nothing from anybody else is inside the exe.
 
-1. In the old app: Settings > **Backup** > make a backup. Remember its password.
-   (The backup holds your friend ID, friends and private chats. It does **not** hold groups.)
-2. Close the old app.
-3. Put `Untethered.exe` **into the same folder as the old `Chatapp.exe`** and start it there.
-4. Click **Install**. The next page says **Your chats were found**. Look at the folder there, and click **Install** again.
-   If it does not find them, click **Choose the old folder**.
+## Add your friend
 
-Your chats are copied and checked first. Only then the old folder is switched off. You keep your friend ID.
-After that, use only Untethered. If you start the old app by mistake, it says **"Chatapp is already running"**.
-It is not running: your chats have moved, and the old app may not open them any more. Click OK.
+1. Settings > **My account** > **Copy my ID** (or **Invite link and QR code** there).
+2. Send your ID to your friend. Click **Add a friend** (top of the chat list), paste their ID and press **Add friend**.
+3. Open the chat. Type something to test.
 
-## 3. You are new
+## Voice call
 
-1. Start `Untethered.exe` and click **Install**. You can choose another folder there.
-2. On the page **Your chats**, click **I am new**. The app makes your own friend ID.
-3. If Windows asks about the **Firewall**, choose **Private networks**.
+- Click the **phone icon** in the chat header. Your friend gets a popup and a ringtone.
+- Use **headphones** for the first try (no echo).
+- Settings > **Voice & video**: choose microphone and speakers, test the mic meter, set a push-to-talk key.
+- **Windows must allow microphone access for desktop apps:** Windows Settings > Privacy > Microphone >
+  *Let desktop apps access your microphone* = On.
 
-## 4. Add a friend
+See **`TEST-GUIDE.md`** for a short list of things to try and what to send back.
 
-1. Settings > **My account** > **Copy my ID**, and send it to your friend.
-2. Click **Add a friend**, paste the ID of your friend, and click **Add friend**.
-3. **Both** have to add or accept each other. Then the two PCs can connect directly.
+## What is saved, what others can see
 
-## Good to know
-
-- **Updates:** the app looks for a new version once a day and asks before it installs anything. You can switch that off in
-  Settings > About. It takes only updates that carry my signature.
-- **Same version for everybody.** An old Chatapp cannot do everything with this version, and it cannot read new invite links.
-- **Your friends have to be online.** A message to somebody who is offline waits on your PC and goes out when both are online.
-- **Limits:** 20 people in a group, 8 in a voice room.
-- **IP address:** only **friends** (both of you added each other) connect directly, so only they can see your IP address.
-  With everybody else, also in a group, the connection goes over a relay server.
-- **The helper servers** belong to the company n0. They help PCs find each other and pass packets on when there is no direct way.
-  They can see your IP address, your ID and when you are online. They **cannot** read messages, files, calls or names.
-- **A relay is slow.** If a call says **Relay**, video and screen sharing look worse.
-- **Never send your `data` folder to anybody**, not even to me.
+- Your chats, friends and key are saved **encrypted** in `data\main` (locked with your PC's TPM chip, or Windows DPAPI).
+  This folder only works on your PC and your Windows account. **Never send it to anybody.**
+- Your friend ID is public (like a phone number). The exe does not contain it.
+- When two PCs connect **directly**, each side can see the other's IP address. If the router blocks a direct path, the
+  traffic goes through a public relay instead and the relay cannot read it.
+- The app only uses the network to talk to the friends you added (and a free public lookup service to find them).
 
 ## Remove it
 
-Windows Settings > Apps > Untethered > Uninstall. It asks whether your chats go, too.
+Close the app and delete its folder. If you turned on "open chatapp:// links" in Settings > My account, turn it off first
+(it adds one entry in the Windows registry under your user only).
 
-## Something went wrong?
+## Problems?
 
-Tell me: what you did, what you expected, what happened, and the time. A screenshot helps.
-What to test: **`TEST-GUIDE.md`**.
+Tell the sender what you did, what you expected, and what happened. A screenshot helps.
+Do **not** send the `data` folder.
