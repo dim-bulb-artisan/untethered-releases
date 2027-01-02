@@ -33,9 +33,14 @@ For each line write **ok**, **bad** (and what happened) or **not tried**.
 20. Drag a chat and a group to another place. Are they still there after a restart?
 21. Resource monitor: add a sensor with **+**. Are the numbers right? Overlay on, then a game in "borderless": do you see it, does the game get slower?
 
-## E. After some days
-22. Did the app ever close by itself, get stuck, or use a lot of CPU?
-23. After sleep or a change of Wi-Fi: is everybody online again by itself?
+## E. New in 0.7.0 (10 minutes)
+22. Press X on the window. Does the question come, and does the app go on without getting stuck?
+23. Settings > Recovery: show the words, write them down, then **Test my words**. Is it right?
+24. Choose a folder for the recovery copy. Is there a file in it, and does the page say "Last copy"?
+
+## F. After some days
+25. Did the app ever close by itself, get stuck, or use a lot of CPU?
+26. After sleep or a change of Wi-Fi: is everybody online again by itself?
 
 ## Send back
 - Windows 10 or 11, PC or laptop, graphics card

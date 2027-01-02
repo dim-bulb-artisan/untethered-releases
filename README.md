@@ -50,6 +50,17 @@ It is not running: your chats have moved, and the old app may not open them any 
 2. Click **Add a friend**, paste the ID of your friend, and click **Add friend**.
 3. **Both** have to add or accept each other. Then the two PCs can connect directly.
 
+## 5. If your PC breaks
+
+Do these two things now. It takes 5 minutes.
+
+1. Settings > **Recovery** > **Show my words**. Write the 24 words **on paper**. No photo, no chat, no cloud: whoever has them is you.
+2. On the same page: **Choose folder** for the recovery copy. A USB stick or a cloud folder is best. The copy is locked, and only your words open it.
+
+On a new PC: install Untethered, click **I have 24 words** on the page **Create your profile**, type them, and choose the copy. Your friends and groups come back.
+Your **chats** are only in a backup file (Settings > **Backup**). If you have one, restore that first, then use **Add from a copy**.
+A group that you **own** stays in the list, but it cannot go on yet on the new PC.
+
 ## Good to know
 
 - **Updates:** the app looks for a new version once a day and asks before it installs anything. You can switch that off in
